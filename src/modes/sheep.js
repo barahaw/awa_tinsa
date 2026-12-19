@@ -6,9 +6,9 @@ const sheep = {
   name: 'أغنام',
   disabled: true, // معطّل: يظهر بالقائمة كـ«قريباً» ولا ينشئ محل به
   theme: {
-    primary: '#4a148c',
-    primaryDark: '#1a001f',
-    accent: '#ef6c00',
+    primary: 'var(--color-primary)',
+    primaryDark: 'var(--color-primary-dark)',
+    accent: 'var(--color-warning)',
     buttonColor: 'var(--color-warning)'
   },
   icon: '🐑',

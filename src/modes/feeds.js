@@ -5,9 +5,9 @@ const feeds = {
   id: 'feeds',
   name: 'أعلاف',
   theme: {
-    primary: '#4a148c',
-    primaryDark: '#1a001f',
-    accent: '#f9a825', // أصفر
+    primary: 'var(--color-primary)',
+    primaryDark: 'var(--color-primary-dark)',
+    accent: 'var(--color-accent-feeds)',
     buttonColor: 'var(--color-warning)'
   },
   icon: '🌾',

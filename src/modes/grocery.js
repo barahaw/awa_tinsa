@@ -5,9 +5,9 @@ const grocery = {
   id: 'grocery',
   name: 'بقالة',
   theme: {
-    primary: '#4a148c',
-    primaryDark: '#1a001f',
-    accent: '#43a047', // لمسة خضرا
+    primary: 'var(--color-primary)',
+    primaryDark: 'var(--color-primary-dark)',
+    accent: 'var(--color-accent-grocery)',
     buttonColor: 'var(--color-success)'
   },
   icon: '🛒',
