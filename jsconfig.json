@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@/engine/*": ["src/engine/*"],
+      "@/ports/*": ["src/ports/*"],
+      "@/features/*": ["src/features/*"],
+      "@/ui/*": ["src/ui/*"],
+      "@/lib/*": ["src/lib/*"],
+      "@/modes/*": ["src/modes/*"],
+      "@/adapters/*": ["src/adapters/*"]
+    }
+  },
+  "exclude": ["node_modules", "dist"]
+}

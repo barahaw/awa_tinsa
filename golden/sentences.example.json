@@ -1,0 +1,28 @@
+// أمثلة جمل باللهجة الفلسطينية مع النتائج المتوقعة
+// يتم استيرادها لاختبار engine الفهم اللاحق
+
+{
+  "description": "جمل تجريبية للفهم الصوتي",
+  "sentences": [
+    {
+      "transcript": "حمدان أخذ 500",
+      "expected": {
+        "type": "cash_sale",
+        "person": "حمدان",
+        "amount": 500,
+        "paid_amount": null,
+        "currency": "ILS"
+      }
+    },
+    {
+      "transcript": "فاطمة دفعت 300 على عملتي البقالة",
+      "expected": {
+        "type": "receipt",
+        "person": "فاطمة",
+        "amount": 300,
+        "paid_amount": null,
+        "currency": "ILS"
+      }
+    }
+  ]
+}

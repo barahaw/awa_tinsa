@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@theme {
+  --color-primary: #4a148c;
+  --color-primary-dark: #1a001f;
+  --color-primary-light: #7b1fa2;
+  --color-success: #2e7d32;
+  --color-success-light: #4caf50;
+  --color-warning: #ff9800;
+  --color-warning-light: #ffb74d;
+  --color-danger: #c62828;
+  --color-surface: #1a001f;
+  --color-surface-light: #2d1b3d;
+  --font-sans: "Cairo", system-ui, sans-serif;
+}
