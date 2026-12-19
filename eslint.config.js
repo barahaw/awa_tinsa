@@ -1,4 +1,6 @@
 import js from '@eslint/js'
+import globals from 'globals'
+import reactPlugin from 'eslint-plugin-react'
 
 const engineBan = {
   group: [
@@ -7,7 +9,7 @@ const engineBan = {
     '@/features/**', '@/adapters/**', '@/ui/**', '@/app/**',
     '**/features/**', '**/adapters/**', '**/ui/**', '**/app/**'
   ],
-  message: 'engine نقي: ممنوع استيراد react أو supabase أو dexie أو features أو adapters أو ui أو app'
+  message: 'engine is pure: no react/supabase/dexie/features/adapters/ui/app imports'
 }
 
 export default [
@@ -15,25 +17,25 @@ export default [
   {
     ignores: ['node_modules/**', 'dist/**', 'coverage/**', '*.config.js']
   },
-  // ---------- قواعد عامة ----------
+  // ---------- general ----------
   {
     files: ['src/**/*.{js,jsx}'],
+    plugins: { react: reactPlugin },
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
-      parserOptions: {
-        ecmaFeatures: { jsx: true }
-      },
+      parserOptions: { ecmaFeatures: { jsx: true } },
       globals: {
-        window: 'readonly', document: 'readonly', console: 'readonly',
-        navigator: 'readonly', crypto: 'readonly', localStorage: 'readonly',
-        indexedDB: 'readonly', setTimeout: 'readonly', clearTimeout: 'readonly',
-        setInterval: 'readonly', clearInterval: 'readonly', fetch: 'readonly',
-        AbortController: 'readonly', URL: 'readonly', URLSearchParams: 'readonly'
+        ...globals.browser,
+        ...globals.es2021
       }
     },
+    settings: { react: { version: 'detect' } },
     rules: {
-      'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      ...reactPlugin.configs.flat.recommended.rules,
+      ...reactPlugin.configs.flat['jsx-runtime'].rules,
+      'react/prop-types': 'off',
+      'no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
       'no-undef': 'error',
       'eqeqeq': 'error',
       'prefer-const': 'error'
@@ -46,7 +48,7 @@ export default [
       'no-restricted-imports': ['error', { patterns: [engineBan] }]
     }
   },
-  // ---------- ports: من engine فقط ----------
+  // ---------- ports: engine only ----------
   {
     files: ['src/ports/**/*.js'],
     rules: {
@@ -55,12 +57,12 @@ export default [
           group: ['react', 'react-dom', '@supabase/**', 'dexie',
             '@/features/**', '@/adapters/**', '@/ui/**', '@/app/**',
             '@/modes/**', '@/lib/**'],
-          message: 'ports عقود فقط: تستورد من engine فقط'
+          message: 'ports are contracts: import engine only'
         }]
       }]
     }
   },
-  // ---------- features: ممنوع adapters مباشرة، وميزة لا تستورد ميزة إلا عبر index.js ----------
+  // ---------- features: no adapters direct, no cross-feature imports except index.js ----------
   {
     files: ['src/features/**/*.{js,jsx}'],
     rules: {
@@ -68,29 +70,29 @@ export default [
         patterns: [
           {
             group: ['@/adapters/**', '**/adapters/**'],
-            message: 'features ممنوع تستورد adapters مباشرة — خدها من الـContext'
+            message: 'features must not import adapters directly; use context'
           },
           {
             group: ['@/features/**/*', '**/features/**/*'],
-            message: 'ميزة لا تستورد من ميزة ثانية إلا عبر index.js تبعها'
+            message: 'features must not import other features except via index.js'
           }
         ]
       }]
     }
   },
-  // ---------- ui: ممنوع features وadapters ----------
+  // ---------- ui: no features/adapters ----------
   {
     files: ['src/ui/**/*.{js,jsx}'],
     rules: {
       'no-restricted-imports': ['error', {
         patterns: [{
           group: ['@/features/**', '@/adapters/**', '**/features/**', '**/adapters/**'],
-          message: 'ui مكوّنات عامة: ممنوع استيراد features أو adapters'
+          message: 'ui components must not import features or adapters'
         }]
       }]
     }
   },
-  // ---------- modes: من engine فقط ----------
+  // ---------- modes: engine only ----------
   {
     files: ['src/modes/**/*.js'],
     rules: {
@@ -99,18 +101,9 @@ export default [
           group: ['react', 'react-dom', '@supabase/**', 'dexie',
             '@/features/**', '@/adapters/**', '@/ui/**', '@/app/**',
             '**/features/**', '**/adapters/**', '**/ui/**', '**/app/**'],
-          message: 'modes تستورد من engine فقط'
+          message: 'modes may import engine only'
         }]
       }]
-    }
-  },
-  // ---------- JSX للملفات .jsx ----------
-  {
-    files: ['src/**/*.jsx'],
-    languageOptions: {
-      parserOptions: {
-        ecmaFeatures: { jsx: true }
-      }
     }
   }
 ]

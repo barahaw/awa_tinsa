@@ -32,7 +32,7 @@ function AppShell() {
 function SignInScreen() {
   const [email, setEmail] = useState('')
   const [step, setStep] = useState('email')
-  const { sendCode, verifyCode } = useAuth()
+  const { sendCode } = useAuth()
 
   if (step === 'email') {
     return (

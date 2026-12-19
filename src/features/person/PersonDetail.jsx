@@ -8,14 +8,15 @@ import { formatMoney } from '@/lib/money.js'
 import { ar } from '@/lib/i18n/ar.js'
 
 export default function PersonDetail({ person, onBack }) {
-  const { shopId } = useShop()
-  const { storage } = useAdapters()
-  const [ledger, setLedger] = useState([])
-  const [loading, setLoading] = useState(true)
+  const { shopId: _shopId } = useShop()
+  const { storage: _storage } = useAdapters()
+  const [ledger] = useState([])
+  const [loading] = useState(false)
 
   // تحميل ledger للشخص
   // TODO: استدعاء storage.getPersonLedger(shopId, person.id) عندما يكون جاهزاً
   // للآن: بيانات تجريبية
+  void loading; void ledger;
   const sampleLedger = [
     { type: 'credit_sale', amount: 500, paid_amount: 100, person: 'حمدان', currency: 'ILS', direction: 'in', created_at: '2024-01-15' }
   ]

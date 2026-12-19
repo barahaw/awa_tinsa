@@ -1,37 +1,38 @@
 // Arabic text normalization for person names
-//DO NOT import from react, @supabase, dexie, features, adapters, ui
+// DO NOT import from react, @supabase, dexie, features, adapters, ui
 
 /**
- * Normalize Arabic name for person key generation
- * Converts: أ/إ/آ → ا، ى → ي، ة → ه
- * @param {string} name - Raw person name
- * @returns {string} Normalized name key
+ * Normalize Arabic name to match DB normalize_ar():
+ * - Alef variants (أ إ آ ٱ) -> ا
+ * - ى -> ي (alef maqsura to yeh)
+ * - ة -> ه
+ * - ؤ -> و, ئ -> ي
+ * - strip tatweel and tashkeel
+ * - collapse spaces, trim, lowercase
+ * @param {string} name
+ * @returns {string}
  */
 function normalizeAr(name) {
   if (!name) return ''
-  return name
-    .replace(/[إأآ]/g, 'ا')
-    .replace(/[ى]/g, 'ي')
-    .replace(/[ة]/g, 'ه')
+  return String(name)
+    .replace(/[إأآٱ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .replace(/\u0640/g, '') // tatweel
+    .replace(/[\u064B-\u0652]/g, '') // tashkeel
+    .replace(/\s+/g, ' ')
     .trim()
+    .toLowerCase()
 }
 
-/**
- * Generate person name key
- * @param {string} name - Raw name
- * @returns {string} Normalized key
- */
 function generateNameKey(name) {
   return normalizeAr(name)
 }
 
-/**
- * Normalize for search (lowercase + normalize)
- * @param {string} name - Raw name
- * @returns {string} Search key
- */
 function normalizeForSearch(name) {
-  return name ? normalizeAr(name).toLowerCase() : ''
+  return normalizeAr(name)
 }
 
 export { normalizeAr, generateNameKey, normalizeForSearch }

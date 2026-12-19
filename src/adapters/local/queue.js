@@ -31,7 +31,7 @@ export async function flush(shopId) {
   let uploaded = 0
   for (const row of pending) {
     try {
-      const { id, shop_id, status, created_at, ...tx } = row
+      const { id, shop_id, status: _status, created_at: _created_at, reject_reason: _reject_reason, ...tx } = row
       await storage.addTransaction({ id, shop_id, ...tx })
       await db.queue.delete(id)
       uploaded++

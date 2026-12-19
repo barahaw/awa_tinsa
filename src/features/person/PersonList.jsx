@@ -7,12 +7,13 @@ import { useAdapters } from '@/app/providers/AdaptersProvider.jsx'
 import { ar } from '@/lib/i18n/ar.js'
 
 export default function PersonList({ onSelect }) {
-  const { shopId } = useShop()
-  const { storage } = useAdapters()
-  const [persons, setPersons] = useState([])
+  const { shopId: _shopId } = useShop()
+  const { storage: _storage } = useAdapters()
+  const [persons] = useState([])
   const [search, setSearch] = useState('')
-  const [loading, setLoading] = useState(true)
+  const [loading] = useState(false)
 
+  void loading; void persons;
   // تحميل الأشخاص
   // TODO: استدعاء storage.listPersons(shopId) عندما يكون جاهزاً
   // للآن: أشخاص تجريبية

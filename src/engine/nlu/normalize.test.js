@@ -8,12 +8,19 @@ describe('normalizeAr', () => {
     expect(normalizeAr('آمنة')).toBe('امنه')
   })
 
-  it('normalizes yeh to alef maksura', () => {
+  it('normalizes alef maqsura to yeh (matches DB)', () => {
     expect(normalizeAr('على')).toBe('علي')
+    expect(normalizeAr('علي')).toBe('علي')
   })
 
   it('normalizes taa marbuta to haa', () => {
     expect(normalizeAr('فاطمة')).toBe('فاطمه')
+    expect(normalizeAr('مدرسة')).toBe('مدرسه')
+  })
+
+  it('strips tashkeel and tatweel', () => {
+    expect(normalizeAr('أبو سامّي')).toBe('ابو سامي')
+    expect(normalizeAr('محمــــد')).toBe('محمد')
   })
 
   it('handles empty input', () => {

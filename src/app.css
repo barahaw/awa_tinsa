@@ -1,27 +1,39 @@
-/* fallback CSS */
 :root {
   font-family: "Cairo", system-ui, sans-serif;
-  --color-primary: #4a148c;
-  --color-primary-dark: #1a001f;
-  --color-primary-light: #7b1fa2;
-  --color-success: #2e7d32;
-  --color-success-light: #4caf50;
-  --color-warning: #ff9800;
-  --color-warning-light: #ffb74d;
-  --color-danger: #c62828;
-  --color-surface: #1a001f;
-  --color-surface-light: #2d1b3d;
+  --accent: var(--color-primary);
   background-color: var(--color-surface);
-  color: white;
+  color: #fff;
 }
 
-html, body, #root {
-  width: 100%;
-  height: 100%;
+:root[data-mode="grocery"] {
+  --accent: var(--color-accent-grocery);
+}
+
+:root[data-mode="feeds"] {
+  --accent: var(--color-accent-feeds);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
   margin: 0;
   padding: 0;
 }
 
-input, select, textarea, button {
-  font-size: 16px; /* منع التكبير العرضي */
+body {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+button,
+[role="button"],
+a.button {
+  min-height: 48px;
 }

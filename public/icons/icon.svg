@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="اوعى تنسى">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5c1a99"/>
+      <stop offset="100%" stop-color="#2a0a45"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g fill="none" stroke="#F4C542" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 350V210c0-58 47-105 105-105s105 47 105 105v140"/>
+    <rect x="170" y="250" width="170" height="130" rx="28" fill="#F4C542" stroke="none"/>
+    <path d="M210 292h90M210 332h60" stroke="#2a0a45" stroke-width="16"/>
+    <path d="M388 245c18 10 28 28 28 48s-10 38-28 48M124 245c-18 10-28 28-28 48s10 38 28 48" />
+  </g>
+</svg>

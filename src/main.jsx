@@ -1,10 +1,9 @@
-// نقطة البداية - main entry point
-
+// App entry point
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
+import '../tailwind.css'
 import './app.css'
-import '../tailwind.css' // Tailwind CSS v4 - from src to root
 
 const root = ReactDOM.createRoot(document.getElementById('root'))
 root.render(

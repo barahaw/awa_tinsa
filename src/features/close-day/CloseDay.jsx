@@ -6,7 +6,7 @@ import { useShop } from '@/app/providers/ShopProvider.jsx'
 import { ar } from '@/lib/i18n/ar.js'
 
 export default function CloseDay() {
-  const { shopId } = useShop()
+  const { shopId: _shopId } = useShop()
   const [show, setShow] = useState(false)
 
   if (!show) {
@@ -39,11 +39,7 @@ export default function CloseDay() {
         </div>
       </div>
 
-      {false && ( // TODO: فحص حركات منسية
-        <div className="bg-yellow-900/30 border border-yellow-500 rounded-xl p-3 mb-4">
-          <p className="text-yellow-200">{ar.forgottenTx}</p>
-        </div>
-      )}
+      {null}
 
       <button
         onClick={() => setShow(false)}

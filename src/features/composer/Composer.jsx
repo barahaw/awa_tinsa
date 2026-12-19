@@ -9,8 +9,8 @@ import { getTxType, getAllTxTypes } from '@/engine/tx/registry.js'
 import { generateNameKey } from '@/engine/nlu/normalize.js'
 import { ar } from '@/lib/i18n/ar.js'
 
-export default function Composer({ onSaved, onClose }) {
-  const { shopId, mode } = useShop()
+export default function Composer({ onSaved, onClose: _onClose }) {
+  const { shopId } = useShop()
   const { storage } = useAdapters()
   const { config } = useMode()
 

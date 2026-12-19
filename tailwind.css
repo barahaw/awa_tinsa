@@ -1,17 +1,15 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 @theme {
   --color-primary: #4a148c;
   --color-primary-dark: #1a001f;
   --color-primary-light: #7b1fa2;
-  --color-success: #2e7d32;
-  --color-success-light: #4caf50;
-  --color-warning: #ff9800;
-  --color-warning-light: #ffb74d;
-  --color-danger: #c62828;
   --color-surface: #1a001f;
   --color-surface-light: #2d1b3d;
+  --color-success: #2e7d32;
+  --color-danger: #c62828;
+  --color-warning: #ff9800;
+  --color-accent-feeds: #f9a825;
+  --color-accent-grocery: #43a047;
   --font-sans: "Cairo", system-ui, sans-serif;
 }
