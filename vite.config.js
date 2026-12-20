@@ -13,7 +13,7 @@ export default defineConfig({
       manifest: {
         name: 'اوعى تنسى',
         short_name: 'اوعى',
-        description: 'دفتر حسابات يومي للتاجر الصغير في فلسطين',
+        description: 'دفتر حسابات صوتي بسيط للبقالة والأعلاف — بدون إنترنت',
         lang: 'ar',
         dir: 'rtl',
         display: 'standalone',
@@ -22,32 +22,17 @@ export default defineConfig({
         theme_color: '#4a148c',
         background_color: '#1a001f',
         icons: [
-          {
-            src: '/icons/icon-192.png',
-            sizes: '192x192',
-            type: 'image/png',
-            purpose: 'any'
-          },
-          {
-            src: '/icons/icon-512.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'any'
-          },
-          {
-            src: '/icons/icon-maskable-512.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'maskable'
-          },
-          {
-            src: '/icons/apple-touch-icon.png',
-            sizes: '180x180',
-            type: 'image/png'
-          }
+          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }
         ]
       },
-      includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'manifest.webmanifest']
+      includeAssets: ['favicon.ico', 'icons/apple-touch-icon.png'],
+      workbox: {
+        navigateFallback: '/index.html',
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest}']
+      }
     })
   ],
   resolve: {

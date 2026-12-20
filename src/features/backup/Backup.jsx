@@ -1,59 +1,63 @@
-// ميزة النسخة الاحتياطية — زر تنزيل JSON بكل الحركات والأشخاص
-// features ما تستورد مباشرة adapters — تاخدهم من الـContext
-
+// Backup / restore
 import { useState } from 'react'
+import { useShop } from '@/app/providers/ShopProvider.jsx'
+import { useAdapters } from '@/app/providers/AdaptersProvider.jsx'
 import { ar } from '@/lib/i18n/ar.js'
+import Card from '@/ui/Card.jsx'
+import Button from '@/ui/Button.jsx'
 
-export default function Backup() {
-  const [generating, setGenerating] = useState(false)
+export default function Backup({ onBack, showToast }) {
+  const { shopId } = useShop()
+  const { storage } = useAdapters()
+  const [busy, setBusy] = useState(false)
 
-  async function downloadBackup() {
-    setGenerating(true)
-    // TODO: جلب جميع الحركات والأشخاص من Supabase
-    // ثم تحويلها إلى JSON وحفظها كملف
-    const data = {
-      transactions: [],
-      persons: [],
-      created_at: new Date().toISOString()
-    }
-
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `otia-backup-${new Date().toISOString().split('T')[0]}.json`
-    a.click()
-    URL.revokeObjectURL(url)
-    setGenerating(false)
+  const onExport = async () => {
+    setBusy(true)
+    try {
+      const data = await storage.exportBackup(shopId)
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `awa-tensa-backup-${data.exported_at?.slice(0,10) || 'backup'}.json`
+      a.click()
+      URL.revokeObjectURL(url)
+      showToast?.(ar.savedOk, 'success')
+    } catch (e) { showToast?.(String(e?.message ?? e), 'error') }
+    finally { setBusy(false) }
   }
 
-  async function restoreBackup() {
-    // فتح ملف JSON، ثم إضافة الحركات الناقصة بالـid نفسه
-    alert('اختر ملف النسخة الاحتياطية...')
+  const onImport = async (e) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    if (!window.confirm(ar.restoreConfirm)) return
+    setBusy(true)
+    try {
+      const text = await file.text()
+      const json = JSON.parse(text)
+      await storage.restoreBackup(shopId, json)
+      showToast?.(ar.savedOk, 'success')
+    } catch (err) {
+      showToast?.(ar.invalidBackup, 'error')
+      void err
+    } finally { setBusy(false) }
   }
 
   return (
-    <div className="bg-[var(--color-surface-light)] rounded-2xl p-4">
-      <h3 className="text-xl font-bold mb-4">{ar.backup}</h3>
-
-      <button
-        onClick={downloadBackup}
-        disabled={generating}
-        className="w-full mb-2 rounded-xl py-3 bg-blue-600 text-white font-medium disabled:opacity-50"
-      >
-        {generating ? ar.saving : ar.downloadBackup}
-      </button>
-
-      <button
-        onClick={restoreBackup}
-        className="w-full rounded-xl py-3 bg-green-600 text-white font-medium"
-      >
-        {ar.restore}
-      </button>
-
-      <p className="text-xs text-white/40 mt-3">
-        {ar.backupReminder}
-      </p>
-    </div>
+    <main className="min-h-screen p-4 pb-24">
+      <div className="flex items-center gap-3 mb-4">
+        <button type="button" onClick={onBack} className="min-h-[48px] px-3 rounded-xl bg-white/10">←</button>
+        <h1 className="text-xl font-bold">{ar.backup}</h1>
+      </div>
+      <Card className="space-y-3">
+        <p className="text-white/70 text-sm">{ar.backupReminder}</p>
+        <Button onClick={onExport} disabled={busy}>{busy ? ar.loading : ar.downloadBackup}</Button>
+        <label className="block">
+          <span className="sr-only">{ar.restore}</span>
+          <input type="file" accept="application/json" onChange={onImport} disabled={busy} className="block w-full text-sm text-white/70" />
+        </label>
+      </Card>
+    </main>
   )
 }

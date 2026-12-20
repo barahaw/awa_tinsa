@@ -1,19 +1,14 @@
-// تنبيه سريع (toast)
-
-export default function Toast({ message, kind = 'info', onDone }) {
+export default function Toast({ message, tone = 'info', onClose }) {
   if (!message) return null
-  const kinds = {
-    info: 'bg-[var(--color-surface-light)]',
-    success: 'bg-[var(--color-success)]',
-    error: 'bg-[var(--color-danger)]'
-  }
+  const toneClass = tone === 'error' ? 'bg-[var(--color-danger)]' : tone === 'success' ? 'bg-[var(--color-success)]' : 'bg-[var(--color-primary-light)]'
   return (
-    <div
-      className={`fixed bottom-24 start-4 end-4 z-50 rounded-xl px-4 py-3 text-center text-white ${kinds[kind]}`}
-      role="status"
-      onAnimationEnd={onDone}
-    >
-      {message}
+    <div className="fixed top-4 inset-x-4 z-[60] flex justify-center pointer-events-none">
+      <div className={`pointer-events-auto rounded-xl px-4 py-3 text-white shadow-lg ${toneClass}`} role="status">
+        <div className="flex items-center gap-3">
+          <span>{message}</span>
+          {onClose && <button type="button" onClick={onClose} className="min-h-[48px] px-2">✕</button>}
+        </div>
+      </div>
     </div>
   )
 }

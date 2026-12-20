@@ -6,6 +6,7 @@ import * as storage from '@/adapters/supabase/storage.js'
 import { understand as understandStub } from '@/adapters/understand/stub.js'
 import * as speech from '@/adapters/speech/webSpeech.js'
 import * as queue from '@/adapters/local/queue.js'
+import * as localStore from '@/adapters/local/store.js'
 
 const AdaptersContext = createContext(null)
 
@@ -14,7 +15,8 @@ export function AdaptersProvider({ children }) {
     storage,
     understand: understandStub,
     speech,
-    queue
+    queue,
+    localStore
   }), [])
 
   return (

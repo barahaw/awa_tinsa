@@ -1,109 +1,148 @@
-// كل نص ظاهر للمستخدم هنا — ممنوع نص عربي داخل المكوّنات
-
 export const ar = {
   appName: 'اوعى تنسى',
   modeGrocery: 'بقالة',
   modeFeeds: 'أعلاف',
   modeSheep: 'أغنام',
 
-  // دخول
-  signInTitle: 'أهلاً فيك',
-  emailLabel: 'إيميلك',
-  sendCode: 'ابعتلي الكود',
-  codeLabel: 'الكود (6 أرقام)',
-  verify: 'دخول',
-  invalidCode: 'الكود غلط، جرّب تاني',
+  // Auth
+  signInTitle: 'تسجيل الدخول',
+  emailLabel: 'البريد الإلكتروني',
+  sendCode: 'أرسل الرمز',
+  codeLabel: 'رمز التحقق (6 أرقام)',
+  verify: 'تأكيد',
+  invalidCode: 'الرمز غير صحيح',
+  resendCode: 'إعادة إرسال الرمز',
+  resendIn: 'إعادة الإرسال بعد',
 
-  // أول دخول
-  compose: 'أضف حركة',
-  saving: 'جاري الحفظ...',
-  onboardingTitle: 'خلينا نبلش',
-  shopNameLabel: 'اسم المحل',
-  shopModeLabel: 'شو شغلك؟',
-  comingSoon: 'قريباً',
-  createShop: 'يلا نبدأ',
-
-  // الرئيسية
+  // Common
+  save: 'حفظ',
+  saving: 'جارٍ الحفظ...',
+  cancel: 'إلغاء',
+  edit: 'تعديل',
+  back: 'رجوع',
+  more: 'المزيد',
+  retry: 'إعادة المحاولة',
+  loading: 'جارٍ التحميل...',
+  error: 'حدث خطأ',
+  confirm: 'تأكيد',
+  delete: 'حذف',
+  share: 'مشاركة',
+  close: 'إغلاق',
+  open: 'فتح',
   today: 'اليوم',
-  noResults: 'ما في نتيجة',
-  share: 'شارك',
-  ledger: 'الكشف',
+  yesterday: 'أمس',
+
+  // Onboarding
+  onboardingTitle: 'إعداد المحل',
+  shopNameLabel: 'اسم المحل',
+  shopModeLabel: 'نوع المحل',
+  createShop: 'إنشاء المحل',
+  comingSoon: 'قريباً',
+
+  // Home
   cash: 'الصندوق',
-  receivable: 'إلك عند الناس',
-  payable: 'عليك للناس',
+  receivable: 'إلك',
+  payable: 'عليك',
+  balance: 'الرصيد',
   hideAmounts: 'إخفاء المبالغ',
   showAmounts: 'إظهار المبالغ',
+  recentTx: 'آخر الحركات',
+  noResults: 'لا توجد نتائج',
+  savedOk: 'انحفظت',
+  pendingUpload: 'حركات بانتظار الرفع',
+  offline: 'شغّال بدون نت',
+  rejectedTx: 'حركة مرفوضة',
+  deleteFromQueue: 'حذف من الطابور',
   speak: 'احكي',
-  listening: 'أسمعك...',
-  more: 'كمان',
-  ledgerStrip: 'كشف الحركات',
-  debtBook: 'دفتر الديون',
-  cashSale: 'بيعة نقدي',
-  shoppingList: 'شو بدي أجيب',
-  distributors: 'الموزّعين',
-  saved: 'انحفظت',
-  pendingUpload: 'في {n} حركة بانتظار الرفع',
-  speechSoon: 'الفهم الصوتي قريباً، اكتب يدوياً',
-  micNotSupported: 'المتصفح ما بيدعم المايك، اكتب يدوياً',
+  speechSoon: 'قريباً',
+  micNotSupported: 'الميكروفون غير مدعوم',
 
-  // إدخال
+  // Composer
+  compose: 'حركة جديدة',
   txType: 'نوع الحركة',
   person: 'الشخص',
-  personSearch: 'ابحث عن شخص...',
+  personSearch: 'ابحث عن اسم...',
+  addNewPerson: 'إضافة شخص جديد',
+  whichPerson: 'أي واحد؟',
   amount: 'المبلغ',
   paid: 'المدفوع',
   currency: 'العملة',
-  save: 'احفظ',
-  edit: 'تعديل',
+  remaining: 'الباقي',
   reverse: 'بالعكس',
-  howMuch: 'بكم؟',
-  unusualAmount: 'المبلغ أكبر من المعتاد لـ{name} — تأكد قبل الحفظ',
-  pickPerson: 'أي {name}؟',
-  noTxPerson: 'بدون شخص',
+  confirmSave: 'تأكيد الحفظ',
+  unusualAmount: 'المبلغ أكبر من المعتاد، تأكد قبل الحفظ',
+  needFxRate: 'أدخل سعر الصرف لليوم',
 
-  // حركة
-  cashSaleLabel: 'بيع نقدي',
+  // Tx types
+  cashSaleLabel: 'بيع نقد',
   creditSaleLabel: 'بيع دين',
-  cashPurchaseLabel: 'شراء نقدي',
+  cashPurchaseLabel: 'شراء نقد',
   creditPurchaseLabel: 'شراء دين',
   receiptLabel: 'قبض من زبون',
-  supplierPaymentLabel: 'دفع للمورّد',
+  supplierPaymentLabel: 'دفعة لمورّد',
   expenseLabel: 'مصروف',
-  openingReceivableLabel: 'رصيد سابق — إلَك عنده',
-  openingPayableLabel: 'رصيد سابق — عليّ له',
+  openingReceivableLabel: 'رصيد قديم (إلك)',
+  openingPayableLabel: 'رصيد قديم (عليك)',
 
-  // إلغاء ويوم مغلق
-  void: 'إلغاء',
+  // Transactions
+  allTransactions: 'كل الحركات',
+  void: 'إلغاء الحركة',
   voidReason: 'سبب الإلغاء',
   voided: 'ملغاة',
-  dayClosed: 'اليوم مغلق',
-  openDay: 'افتح اليوم',
-  dayClosedError: 'اليوم مغلق — افتحه إذا بدك تضيف حركة',
+  dayClosed: 'اليوم مقفول',
+  dayClosedError: 'اليوم مقفول — افتحه أولاً',
+  filter: 'تصفية',
 
-  // كمان
-  allTransactions: 'كل الحركات',
-  closeDay: 'أغلق اليوم',
-  previousDays: 'الأيام السابقة',
-  fxToday: 'سعر اليوم',
-  openingBalances: 'الأرصدة القديمة',
-  cashReport: 'الصندوق اليوم',
+  // People
+  people: 'الأشخاص',
+  debtBook: 'دفتر الديون',
+  ledger: 'كشف الحساب',
+  noTxPerson: 'لا توجد حركات',
 
-  // إغلاق اليوم
-  counted: 'العدّ',
+  // Close day
+  closeDay: 'إغلاق اليوم',
+  openDay: 'فتح اليوم',
+  counted: 'المعدود',
   expected: 'المتوقع',
   difference: 'الفرق',
-  forgottenTx: 'في حركة منسية؟',
-  close: 'اغلق اليوم',
+  dayAlreadyClosed: 'اليوم مقفول',
 
-  // نسخة احتياطية
+  // FX / Opening
+  fxToday: 'سعر اليوم',
+  openingBalances: 'الأرصدة القديمة',
+  heOwesMe: 'إله',
+  iOweHim: 'عليه',
+  addOpening: 'إضافة رصيد قديم',
+
+  // Backup
   backup: 'نسخة احتياطية',
-  downloadBackup: 'نزّل نسخة',
-  restore: 'استرجاع',
-  backupReminder: 'أسبوع مضى بدون نسخة احتياطية — نزّل نسخة',
+  downloadBackup: 'تنزيل نسخة',
+  restore: 'استعادة',
+  backupReminder: 'نزّل نسخة احتياطية من وقت لوقت',
+  restoreConfirm: 'سيتم دمج النسخة مع البيانات الحالية. متابعة؟',
+  invalidBackup: 'ملف النسخة غير صالح',
 
-  // نسخة جديدة
+  // Update
   newVersion: 'في نسخة جديدة',
   update: 'حدّث',
   install: 'ثبّت التطبيق',
-  iosInstall: 'مشاركة ← إضافة إلى الشاشة الرئيسية'
+  iosInstall: 'للتثبيت: مشاركة ثم إضافة إلى الشاشة الرئيسية'
+}
+
+export const currencyNames = {
+  ILS: 'شيكل',
+  JOD: 'دينار',
+  USD: 'دولار'
+}
+
+export const txLabels = {
+  cash_sale: ar.cashSaleLabel,
+  credit_sale: ar.creditSaleLabel,
+  cash_purchase: ar.cashPurchaseLabel,
+  credit_purchase: ar.creditPurchaseLabel,
+  receipt: ar.receiptLabel,
+  supplier_payment: ar.supplierPaymentLabel,
+  expense: ar.expenseLabel,
+  opening_receivable: ar.openingReceivableLabel,
+  opening_payable: ar.openingPayableLabel
 }

@@ -1,11 +1,5 @@
-// عرض مبلغ — أرقام غربية كبيرة وواضحة
-
 import { formatMoney } from '@/lib/money.js'
-
-export default function Money({ amount, currency, className = '' }) {
-  return (
-    <span className={`tabular-nums font-bold ${className}`} dir="ltr">
-      {formatMoney(amount, currency)}
-    </span>
-  )
+export default function Money({ amount, currency = 'ILS', className = '', tone = '' }) {
+  const toneClass = tone === 'positive' ? 'text-[var(--color-success)]' : tone === 'negative' ? 'text-[var(--color-danger)]' : ''
+  return <span className={`${toneClass} ${className}`}>{formatMoney(amount, currency)}</span>
 }

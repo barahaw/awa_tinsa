@@ -1,12 +1,3 @@
-// بطاقة عامة — سطح بحدود ناعمة
-
-export default function Card({ className = '', children, ...props }) {
-  return (
-    <div
-      className={`rounded-2xl bg-[var(--color-surface-light)] p-4 ${className}`}
-      {...props}
-    >
-      {children}
-    </div>
-  )
+export default function Card({ children, className = '' }) {
+  return <div className={`bg-[var(--color-surface-light)] rounded-2xl p-4 ${className}`}>{children}</div>
 }
