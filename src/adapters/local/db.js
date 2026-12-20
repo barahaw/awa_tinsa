@@ -13,3 +13,4 @@ db.version(2).stores({
   balances: 'shop_id',
   meta: 'key'
 })
+

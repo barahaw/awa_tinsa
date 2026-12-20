@@ -15,3 +15,9 @@ export async function getCachedBalances(shopId) {
 export async function setCachedBalances(shopId, data) {
   await db.balances.put({ shop_id: shopId, data, updated_at: new Date().toISOString() })
 }
+export async function addParseFailure(sentence) {
+  await db.table('parse_failures').add({ sentence: String(sentence || ''), created_at: new Date().toISOString() })
+}
+export async function listParseFailures(limit = 50) {
+  return db.table('parse_failures').orderBy('created_at').reverse().limit(limit).toArray()
+}

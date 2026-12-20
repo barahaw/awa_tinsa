@@ -13,7 +13,7 @@ const CURRENCIES = ['ILS', 'JOD', 'USD']
 const NEEDS_PERSON = new Set(['credit_sale', 'receipt', 'credit_purchase', 'supplier_payment', 'opening_receivable', 'opening_payable'])
 const NEEDS_PAID = new Set(['credit_sale', 'credit_purchase'])
 
-export default function Composer({ onClose, onSaved, showToast }) {
+export default function Composer({ onClose, onSaved, showToast, seed, onRetrySpeech }) {
   const { shopId } = useShop()
   const { storage, queue } = useAdapters()
   const { config } = useMode()
@@ -32,6 +32,7 @@ export default function Composer({ onClose, onSaved, showToast }) {
   const [matches, setMatches] = useState([])
   const [askPick, setAskPick] = useState(false)
   const [warning, setWarning] = useState('')
+  const [heardText] = useState(seed?.heardText || '')
 
   const allowed = useMemo(() => getAllTxTypes().filter((t) => (config?.txTypes || []).includes(t.type)), [config])
   useEffect(() => { if (allowed.length && !allowed.find((t) => t.type === type)) setType(allowed[0].type) }, [allowed, type])
@@ -138,6 +139,12 @@ export default function Composer({ onClose, onSaved, showToast }) {
   return (
     <Sheet open title={ar.compose} onClose={onClose}>
       <div className="space-y-3">
+        {heardText && (
+          <div className="rounded-xl bg-sky-900/30 border border-sky-500/30 p-3 text-sm">
+            <div className="text-sky-100">{ar.heard} {heardText}</div>
+            {onRetrySpeech && <button type="button" className="mt-2 min-h-[40px] px-3 rounded-lg bg-white/10" onClick={onRetrySpeech}>{ar.tryAgain}</button>}
+          </div>
+        )}
         <div>
           <label className="block text-sm text-white/70 mb-1">{ar.txType}</label>
           <select value={type} onChange={(e) => { setType(e.target.value); setSelectedPerson(null) }} className="w-full rounded-xl p-3 bg-black/20 text-white min-h-[48px]">
